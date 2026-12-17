@@ -95,6 +95,14 @@ git clone https://github.com/VONxrica/policy-lean ~/.agents/skills/policy-lean
 
 or `.agents/skills/policy-lean` inside a repository.
 
+**Either, with the [skills](https://github.com/vercel-labs/skills) CLI** (needs Node.js)
+
+```sh
+npx skills add VONxrica/policy-lean
+```
+
+This third-party tool sends anonymous usage data unless `DISABLE_TELEMETRY=1` is set.
+
 To check your copy (a few minutes): `~/.claude/skills/policy-lean/scripts/verify.sh`
 
 ## Usage

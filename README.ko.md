@@ -90,6 +90,14 @@ git clone https://github.com/VONxrica/policy-lean ~/.agents/skills/policy-lean
 
 특정 저장소에서만 쓰려면 그 안의 `.agents/skills/policy-lean`에 두어도 됩니다.
 
+**[skills](https://github.com/vercel-labs/skills) CLI로 설치** (Claude Code와 Codex 모두 가능, Node.js 필요)
+
+```sh
+npx skills add VONxrica/policy-lean
+```
+
+외부 도구이며, `DISABLE_TELEMETRY=1`을 설정하지 않으면 익명 사용 정보를 전송합니다.
+
 설치한 사본을 점검하려면(몇 분 소요): `~/.claude/skills/policy-lean/scripts/verify.sh`
 
 ## 사용법
