@@ -1,2 +1,5 @@
 # policy-lean
-An open-source Agent Skill for detecting logical contradictions in privacy policies and terms of service using Lean 4.
+
+## AI writes your apps. AI writes your policies. Lean checks the logic.
+
+## We verify logic, not legality.
