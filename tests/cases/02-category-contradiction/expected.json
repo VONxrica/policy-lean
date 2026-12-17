@@ -1,0 +1,9 @@
+{
+  "why": "The clash only appears through the definition of personal information.",
+  "status": "CONTRADICTION",
+  "checks": {
+    "demand R2": "CONTRADICTION",
+    "all rules together": "CONTRADICTION"
+  },
+  "scope": "some situations"
+}

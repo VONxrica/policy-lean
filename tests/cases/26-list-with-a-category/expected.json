@@ -1,0 +1,8 @@
+{
+  "why": "Collecting contact details does not mean collecting every kind of them.",
+  "status": "VERIFIED",
+  "checks": {
+    "demand R1": "VERIFIED",
+    "all rules together": "VERIFIED"
+  }
+}

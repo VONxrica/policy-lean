@@ -1,0 +1,200 @@
+{
+  "schema": "policy-lean/v0.1",
+  "documents": [
+    {
+      "id": "PP",
+      "title": "privacy.md",
+      "file": "sources/PP.txt",
+      "sha256": "013ea61fba6213facaca439628baa4942107ae401ac39b477c33953502c68222"
+    },
+    {
+      "id": "TOS",
+      "title": "terms.md",
+      "file": "sources/TOS.txt",
+      "sha256": "cd144f4a63fd63b4c975d49288a55271024f86448e9038a69ccdf80e2a6e9953"
+    }
+  ],
+  "assumptions": {
+    "A1": "Keeping notes to handle complaints and storing notes are the same act, for any purpose."
+  },
+  "actors": {
+    "service": "We (Acme Notes)"
+  },
+  "actions": {
+    "collect": {
+      "label": "collect"
+    },
+    "store": {
+      "label": "store"
+    },
+    "use": {
+      "label": "use"
+    },
+    "share": {
+      "label": "share"
+    }
+  },
+  "data": {
+    "user_data": {
+      "label": "your data",
+      "exhaustive": {
+        "segment": "PP-002",
+        "quote": "\"Your data\" means your email address and your notes."
+      }
+    },
+    "email": {
+      "label": "email address",
+      "is_a": "user_data",
+      "basis": {
+        "segment": "PP-002",
+        "quote": "\"Your data\" means your email address and your notes."
+      }
+    },
+    "notes": {
+      "label": "notes",
+      "is_a": "user_data",
+      "basis": {
+        "segment": "PP-002",
+        "quote": "\"Your data\" means your email address and your notes."
+      }
+    }
+  },
+  "purposes": {
+    "marketing": {
+      "label": "marketing"
+    }
+  },
+  "recipients": {
+    "third_parties": {
+      "label": "third parties"
+    },
+    "newsletter_provider": {
+      "label": "newsletter provider",
+      "is_a": "third_parties",
+      "basis": {
+        "segment": "TOS-004",
+        "quote": "which is a third party"
+      }
+    }
+  },
+  "conditions": {
+    "signing_up": "The user is signing up",
+    "law_requires": "The law requires sharing",
+    "agreed": "The user has agreed to marketing",
+    "newsletter": "The user subscribes to the newsletter"
+  },
+  "events": {
+    "closure": "The user closes the account"
+  },
+  "rules": [
+    {
+      "id": "R1",
+      "segment": "PP-003",
+      "quote": "We collect your email address when you sign up.",
+      "modality": "does",
+      "actor": "service",
+      "action": "collect",
+      "data": "email",
+      "when": "signing_up"
+    },
+    {
+      "id": "R2",
+      "segment": "PP-004",
+      "quote": "We store your data so that you can use the service.",
+      "modality": "does",
+      "actor": "service",
+      "action": "store",
+      "data": "user_data",
+      "data_scope": "every"
+    },
+    {
+      "id": "R3",
+      "segment": "PP-005",
+      "quote": "When you close your account, we delete your data within 30 days.",
+      "modality": "must_not",
+      "actor": "service",
+      "action": "store",
+      "data": "user_data",
+      "when": {
+        "after": "closure",
+        "from": "30 days"
+      }
+    },
+    {
+      "id": "R4",
+      "segment": "PP-006",
+      "quote": "We never share your data with third parties, except where the law requires it.",
+      "modality": "must_not",
+      "actor": "service",
+      "action": "share",
+      "data": "user_data",
+      "recipient": "third_parties",
+      "unless": [
+        "law_requires"
+      ]
+    },
+    {
+      "id": "R5",
+      "segment": "PP-007",
+      "quote": "We only use your email address for marketing if you have agreed.",
+      "modality": "must_not",
+      "actor": "service",
+      "action": "use",
+      "data": "email",
+      "purpose": "marketing",
+      "unless": [
+        "agreed"
+      ]
+    },
+    {
+      "id": "R6",
+      "segment": "TOS-002",
+      "quote": "To handle complaints, we keep your notes for 90 days after you close your account.",
+      "modality": "must",
+      "actor": "service",
+      "action": "store",
+      "data": "notes",
+      "when": {
+        "after": "closure",
+        "until": "90 days"
+      },
+      "assumptions": [
+        "A1"
+      ]
+    },
+    {
+      "id": "R7",
+      "segment": "TOS-003",
+      "quote": "We may use your email address for marketing at any time.",
+      "modality": "may",
+      "actor": "service",
+      "action": "use",
+      "data": "email",
+      "purpose": "marketing",
+      "when": "always"
+    },
+    {
+      "id": "R8",
+      "segment": "TOS-004",
+      "quote": "We share your email address with our newsletter provider, which is a third party, when you subscribe to the newsletter.",
+      "modality": "does",
+      "actor": "service",
+      "action": "share",
+      "data": "email",
+      "recipient": "newsletter_provider",
+      "when": "newsletter"
+    }
+  ],
+  "set_aside": [
+    {
+      "segment": "PP-001",
+      "kind": "non_normative",
+      "reason": "Title"
+    },
+    {
+      "segment": "TOS-001",
+      "kind": "non_normative",
+      "reason": "Title"
+    }
+  ]
+}

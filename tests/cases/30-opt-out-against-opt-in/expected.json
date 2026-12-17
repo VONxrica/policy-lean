@@ -1,0 +1,7 @@
+{
+  "why": "For a user who did neither, the two defaults are opposite.",
+  "status": "AMBIGUOUS",
+  "checks": {
+    "demand R1": "AMBIGUOUS"
+  }
+}

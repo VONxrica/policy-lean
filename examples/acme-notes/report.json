@@ -1,0 +1,647 @@
+{
+  "schema": "policy-lean/v0.1",
+  "policylean": "0.1.0",
+  "status": "CONTRADICTION",
+  "reasons": [
+    "R6 conflicts with R3, assuming A1.",
+    "R8 conflicts with R4.",
+    "R7: Permits something that is forbidden in some situation (R5). The text does not say which one prevails.",
+    "R2: Read as a general statement with limits (R3): it can be kept in some situations, not in all."
+  ],
+  "documents": [
+    {
+      "id": "PP",
+      "title": "privacy.md",
+      "file": "sources/PP.txt",
+      "sha256": "013ea61fba6213facaca439628baa4942107ae401ac39b477c33953502c68222"
+    },
+    {
+      "id": "TOS",
+      "title": "terms.md",
+      "file": "sources/TOS.txt",
+      "sha256": "cd144f4a63fd63b4c975d49288a55271024f86448e9038a69ccdf80e2a6e9953"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "rule applies",
+      "subject": [
+        "R1"
+      ],
+      "status": "VERIFIED",
+      "theorems": [
+        "reach_R1"
+      ],
+      "detail": "Applies in some situation."
+    },
+    {
+      "kind": "rule applies",
+      "subject": [
+        "R2"
+      ],
+      "status": "VERIFIED",
+      "theorems": [
+        "reach_R2"
+      ],
+      "detail": "Applies in some situation."
+    },
+    {
+      "kind": "rule applies",
+      "subject": [
+        "R3"
+      ],
+      "status": "VERIFIED",
+      "theorems": [
+        "reach_R3"
+      ],
+      "detail": "Applies in some situation."
+    },
+    {
+      "kind": "rule applies",
+      "subject": [
+        "R4"
+      ],
+      "status": "VERIFIED",
+      "theorems": [
+        "reach_R4"
+      ],
+      "detail": "Applies in some situation."
+    },
+    {
+      "kind": "rule applies",
+      "subject": [
+        "R5"
+      ],
+      "status": "VERIFIED",
+      "theorems": [
+        "reach_R5"
+      ],
+      "detail": "Applies in some situation."
+    },
+    {
+      "kind": "rule applies",
+      "subject": [
+        "R6"
+      ],
+      "status": "VERIFIED",
+      "theorems": [
+        "reach_R6"
+      ],
+      "detail": "Applies in some situation."
+    },
+    {
+      "kind": "rule applies",
+      "subject": [
+        "R7"
+      ],
+      "status": "VERIFIED",
+      "theorems": [
+        "reach_R7"
+      ],
+      "detail": "Applies in some situation."
+    },
+    {
+      "kind": "rule applies",
+      "subject": [
+        "R8"
+      ],
+      "status": "VERIFIED",
+      "theorems": [
+        "reach_R8"
+      ],
+      "detail": "Applies in some situation."
+    },
+    {
+      "kind": "exception applies",
+      "subject": [
+        "R4"
+      ],
+      "status": "VERIFIED",
+      "theorems": [
+        "exception_R4_1"
+      ],
+      "detail": "Exception 1 of R4 can apply."
+    },
+    {
+      "kind": "exception applies",
+      "subject": [
+        "R5"
+      ],
+      "status": "VERIFIED",
+      "theorems": [
+        "exception_R5_1"
+      ],
+      "detail": "Exception 1 of R5 can apply."
+    },
+    {
+      "kind": "demand",
+      "subject": [
+        "R1"
+      ],
+      "status": "VERIFIED",
+      "theorems": [
+        "demand_R1"
+      ],
+      "detail": "No formalized rule opposes it.",
+      "opposing": []
+    },
+    {
+      "kind": "demand",
+      "subject": [
+        "R2"
+      ],
+      "status": "VERIFIED",
+      "theorems": [
+        "demand_R2",
+        "demand_R2_met",
+        "demand_R2_kept"
+      ],
+      "detail": "Read as a general statement with limits (R3): it can be kept in some situations, not in the one below.",
+      "opposing": [
+        "R3"
+      ],
+      "situation": {
+        "holds": [],
+        "hours_since": {
+          "closure": 744
+        }
+      },
+      "blocked_by": [
+        "R3"
+      ],
+      "extent_hours": {
+        "closure": [
+          720,
+          null
+        ]
+      },
+      "limited_by": [
+        "R3"
+      ],
+      "assumptions": [],
+      "kept_in": {
+        "holds": [],
+        "hours_since": {}
+      }
+    },
+    {
+      "kind": "demand",
+      "subject": [
+        "R6"
+      ],
+      "status": "CONTRADICTION",
+      "theorems": [
+        "demand_R6"
+      ],
+      "detail": "Cannot be met in the situation below without breaking R3.",
+      "opposing": [
+        "R3"
+      ],
+      "situation": {
+        "holds": [],
+        "hours_since": {
+          "closure": 744
+        }
+      },
+      "blocked_by": [
+        "R3"
+      ],
+      "extent_hours": {
+        "closure": [
+          720,
+          2160
+        ]
+      },
+      "also_blocked_by": [],
+      "assumptions": [
+        "A1"
+      ]
+    },
+    {
+      "kind": "demand",
+      "subject": [
+        "R8"
+      ],
+      "status": "CONTRADICTION",
+      "theorems": [
+        "demand_R8"
+      ],
+      "detail": "Cannot be met in the situation below without breaking R4.",
+      "opposing": [
+        "R4"
+      ],
+      "situation": {
+        "holds": [
+          "newsletter"
+        ],
+        "hours_since": {}
+      },
+      "blocked_by": [
+        "R4"
+      ],
+      "extent_hours": {},
+      "also_blocked_by": [],
+      "assumptions": []
+    },
+    {
+      "kind": "permission",
+      "subject": [
+        "R7"
+      ],
+      "status": "AMBIGUOUS",
+      "theorems": [
+        "permission_R7"
+      ],
+      "detail": "Permits something that the situation below forbids (R5). The text does not say which one prevails.",
+      "opposing": [
+        "R5"
+      ],
+      "situation": {
+        "holds": [],
+        "hours_since": {}
+      },
+      "blocked_by": [
+        "R5"
+      ],
+      "extent_hours": {},
+      "also_blocked_by": [],
+      "assumptions": []
+    },
+    {
+      "kind": "all rules together",
+      "subject": [
+        "R6",
+        "R3"
+      ],
+      "status": "CONTRADICTION",
+      "theorems": [
+        "conflict",
+        "conflict_core",
+        "satisfiable_somewhere"
+      ],
+      "detail": "In the situation below these rules cannot all be kept. In some other situation all rules can, apart from the general statements. This is one clash of several; see the others.",
+      "scope": "some situations",
+      "situation": {
+        "holds": [],
+        "hours_since": {
+          "closure": 744
+        }
+      }
+    }
+  ],
+  "coverage": [
+    {
+      "segment": "PP-001",
+      "text": "# Acme Notes Privacy Policy",
+      "used_by": [
+        "non_normative"
+      ],
+      "missing": [],
+      "status": "accounted",
+      "set_aside": [
+        {
+          "kind": "non_normative",
+          "reason": "Title",
+          "quote": null
+        }
+      ]
+    },
+    {
+      "segment": "PP-002",
+      "text": "\"Your data\" means your email address and your notes.",
+      "used_by": [
+        "data.email",
+        "data.notes",
+        "data.user_data"
+      ],
+      "missing": [],
+      "status": "accounted",
+      "set_aside": []
+    },
+    {
+      "segment": "PP-003",
+      "text": "We collect your email address when you sign up.",
+      "used_by": [
+        "R1"
+      ],
+      "missing": [],
+      "status": "accounted",
+      "set_aside": []
+    },
+    {
+      "segment": "PP-004",
+      "text": "We store your data so that you can use the service.",
+      "used_by": [
+        "R2"
+      ],
+      "missing": [],
+      "status": "accounted",
+      "set_aside": []
+    },
+    {
+      "segment": "PP-005",
+      "text": "When you close your account, we delete your data within 30 days.",
+      "used_by": [
+        "R3"
+      ],
+      "missing": [],
+      "status": "accounted",
+      "set_aside": []
+    },
+    {
+      "segment": "PP-006",
+      "text": "We never share your data with third parties, except where the law requires it.",
+      "used_by": [
+        "R4"
+      ],
+      "missing": [],
+      "status": "accounted",
+      "set_aside": []
+    },
+    {
+      "segment": "PP-007",
+      "text": "We only use your email address for marketing if you have agreed.",
+      "used_by": [
+        "R5"
+      ],
+      "missing": [],
+      "status": "accounted",
+      "set_aside": []
+    },
+    {
+      "segment": "TOS-001",
+      "text": "# Acme Notes Terms of Service",
+      "used_by": [
+        "non_normative"
+      ],
+      "missing": [],
+      "status": "accounted",
+      "set_aside": [
+        {
+          "kind": "non_normative",
+          "reason": "Title",
+          "quote": null
+        }
+      ]
+    },
+    {
+      "segment": "TOS-002",
+      "text": "To handle complaints, we keep your notes for 90 days after you close your account.",
+      "used_by": [
+        "R6"
+      ],
+      "missing": [],
+      "status": "accounted",
+      "set_aside": []
+    },
+    {
+      "segment": "TOS-003",
+      "text": "We may use your email address for marketing at any time.",
+      "used_by": [
+        "R7"
+      ],
+      "missing": [],
+      "status": "accounted",
+      "set_aside": []
+    },
+    {
+      "segment": "TOS-004",
+      "text": "We share your email address with our newsletter provider, which is a third party, when you subscribe to the newsletter.",
+      "used_by": [
+        "R8",
+        "recipients.newsletter_provider"
+      ],
+      "missing": [],
+      "status": "accounted",
+      "set_aside": []
+    }
+  ],
+  "extent": {
+    "segments": 11,
+    "rules": 8,
+    "with_rules": 8,
+    "without_rule": 2,
+    "left_out": 0,
+    "ambiguous": 0,
+    "unsupported": 0,
+    "non_normative": 2,
+    "definition": 0
+  },
+  "rests_on": [
+    "1 assumption (A1)",
+    "2 passages set aside as non-normative"
+  ],
+  "observations": [],
+  "leads": [],
+  "look_twice": [],
+  "unrelated": [
+    {
+      "dimension": "actions",
+      "labels": [
+        "collect",
+        "store",
+        "use",
+        "share"
+      ]
+    }
+  ],
+  "near_misses": [],
+  "theorems": [
+    {
+      "name": "has_situation",
+      "statement": "HasSituation policy",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "reach_R1",
+      "statement": "RuleReachable policy R1",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "reach_R2",
+      "statement": "RuleReachable policy R2",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "reach_R3",
+      "statement": "RuleReachable policy R3",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "reach_R4",
+      "statement": "RuleReachable policy R4",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "reach_R5",
+      "statement": "RuleReachable policy R5",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "reach_R6",
+      "statement": "RuleReachable policy R6",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "reach_R7",
+      "statement": "RuleReachable policy R7",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "reach_R8",
+      "statement": "RuleReachable policy R8",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "exception_R4_1",
+      "statement": "ExceptionReachable policy R4 (.fact cond_law_requires)",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "exception_R5_1",
+      "statement": "ExceptionReachable policy R5 (.fact cond_agreed)",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "demand_R1",
+      "statement": "DemandPerformable policy R1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "demand_R2",
+      "statement": "DemandBlockedIn policy R2 (situation [] [(0, some 744)])",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "demand_R2_met",
+      "statement": "GeneralDemandMet policy R2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "demand_R2_kept",
+      "statement": "DemandKeptIn policy R2 (situation [] [(0, none)])",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "demand_R6",
+      "statement": "DemandBlockedIn policy R6 (situation [] [(0, some 744)])",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "demand_R8",
+      "statement": "DemandBlockedIn policy R8 (situation [3] [])",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "permission_R7",
+      "statement": "PermissionVoidIn policy R7 (situation [] [])",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "conflict",
+      "statement": "ConflictIn policy (situation [] [(0, some 744)])",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "conflict_core",
+      "statement": "CoreConflictIn policy [6, 3] (situation [] [(0, some 744)])",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "satisfiable_somewhere",
+      "statement": "SatisfiableSomewhere policy",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "integrity": {
+    "problems": [],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "lean": "Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+    "replayed_by_leanchecker": true,
+    "core_sha256": {
+      "lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e",
+      "lakefile.toml": "63161b11d363c82328cf9562ce0480d0b609935a49c232415f315f828cdcecc5",
+      "lake-manifest.json": "8483c522c8ef2b2a1e4f180fe601d872f06733964e4fbc6b705739eb18faea92",
+      "PolicyLean.lean": "1c728c1116206ff80563aa0604aae0202b01b65de27bd342ca07e2749259cd2d",
+      "PolicyLean/Semantics.lean": "5001fb2f50f81427d1227e7c1e97df5cee4aff55c660786783f0b0dc9fce954d",
+      "PolicyLean/Decision.lean": "6a24d39d6e4e0a722c3fa5230b2144f70f16bbedbfed1ba4ddcbe3db395a35a9"
+    }
+  }
+}

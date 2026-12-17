@@ -1,0 +1,69 @@
+{
+  "schema": "policy-lean/v0.1",
+  "documents": [
+    {
+      "id": "PP",
+      "title": "privacy.md",
+      "file": "sources/PP.txt",
+      "sha256": "7918839f53ba515e97ce9ad5bc7f7395cfe9497b89101bc3bf33313686c0d8f5"
+    }
+  ],
+  "actors": {
+    "service": "We (the service)"
+  },
+  "actions": {
+    "share": {
+      "label": "share"
+    }
+  },
+  "assumptions": {
+    "A1": "All users are business customers."
+  },
+  "data": {
+    "email": {
+      "label": "email address"
+    }
+  },
+  "recipients": {
+    "partners": {
+      "label": "partners"
+    }
+  },
+  "conditions": {
+    "business": "The user is a business customer"
+  },
+  "facts": [
+    {
+      "id": "F1",
+      "holds": "business",
+      "basis": {
+        "assumption": "A1"
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "segment": "PP-001",
+      "quote": "We share your email address with partners.",
+      "modality": "does",
+      "actor": "service",
+      "action": "share",
+      "data": "email",
+      "recipient": "partners"
+    },
+    {
+      "id": "R2",
+      "segment": "PP-002",
+      "quote": "We never share your email address with partners, unless you are a business customer.",
+      "modality": "must_not",
+      "actor": "service",
+      "action": "share",
+      "data": "email",
+      "recipient": "partners",
+      "unless": [
+        "business"
+      ]
+    }
+  ]
+}

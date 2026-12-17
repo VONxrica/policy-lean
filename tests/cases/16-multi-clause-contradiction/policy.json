@@ -1,0 +1,74 @@
+{
+  "schema": "policy-lean/v0.1",
+  "documents": [
+    {
+      "id": "PP",
+      "title": "privacy.md",
+      "file": "sources/PP.txt",
+      "sha256": "2b07bdd515fada89113d939e7397b02e9cf8bef3843d3ae48748fb4b1b18fb68"
+    }
+  ],
+  "actors": {
+    "service": "We (the service)"
+  },
+  "actions": {
+    "collect": {
+      "label": "collect"
+    }
+  },
+  "data": {
+    "contact": {
+      "label": "contact details",
+      "exhaustive": {
+        "segment": "PP-001",
+        "quote": "nothing else"
+      }
+    },
+    "email": {
+      "label": "email address",
+      "is_a": "contact",
+      "basis": {
+        "segment": "PP-001",
+        "quote": "Contact details are your email address or your phone number, nothing else."
+      }
+    },
+    "phone": {
+      "label": "phone number",
+      "is_a": "contact",
+      "basis": {
+        "segment": "PP-001",
+        "quote": "Contact details are your email address or your phone number, nothing else."
+      }
+    }
+  },
+  "rules": [
+    {
+      "id": "R1",
+      "segment": "PP-002",
+      "quote": "We must collect contact details from every user.",
+      "modality": "must",
+      "actor": "service",
+      "action": "collect",
+      "data": "contact",
+      "data_scope": "some"
+    },
+    {
+      "id": "R2",
+      "segment": "PP-003",
+      "quote": "We never collect email addresses.",
+      "modality": "must_not",
+      "actor": "service",
+      "action": "collect",
+      "data": "email"
+    },
+    {
+      "id": "R3",
+      "segment": "PP-004",
+      "quote": "We never collect phone numbers.",
+      "modality": "must_not",
+      "actor": "service",
+      "action": "collect",
+      "data": "phone"
+    }
+  ]
+}

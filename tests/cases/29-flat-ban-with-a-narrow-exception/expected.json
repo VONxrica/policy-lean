@@ -1,0 +1,8 @@
+{
+  "why": "The ban is the rule and not a later limit. Calling R1 'limited' would hide a clash every reader sees.",
+  "status": "AMBIGUOUS",
+  "checks": {
+    "demand R1": "AMBIGUOUS",
+    "all rules together": "AMBIGUOUS"
+  }
+}

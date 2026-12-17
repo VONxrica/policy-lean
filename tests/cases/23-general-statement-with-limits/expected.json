@@ -1,0 +1,9 @@
+{
+  "why": "A statement without conditions, followed by its limit, is how most policies are written. It is not a contradiction, but the report has to show the limit.",
+  "status": "VERIFIED",
+  "checks": {
+    "demand R1": "VERIFIED",
+    "demand R3": "VERIFIED",
+    "all rules together": "VERIFIED"
+  }
+}

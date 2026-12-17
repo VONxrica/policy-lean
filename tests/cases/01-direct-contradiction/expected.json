@@ -1,0 +1,9 @@
+{
+  "why": "Same actor, act and data, no condition on either side: no situation allows both.",
+  "status": "CONTRADICTION",
+  "checks": {
+    "demand R1": "CONTRADICTION",
+    "all rules together": "CONTRADICTION"
+  },
+  "scope": "every situation"
+}

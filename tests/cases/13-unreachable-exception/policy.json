@@ -1,0 +1,50 @@
+{
+  "schema": "policy-lean/v0.1",
+  "documents": [
+    {
+      "id": "PP",
+      "title": "privacy.md",
+      "file": "sources/PP.txt",
+      "sha256": "7ffecff46d4d1c02d1e71e8e61a502ec508383e62aafaf4ed2ff4d7f58a5308a"
+    }
+  ],
+  "actors": {
+    "service": "We (the service)"
+  },
+  "actions": {
+    "use": {
+      "label": "use"
+    }
+  },
+  "data": {
+    "email": {
+      "label": "email address"
+    }
+  },
+  "purposes": {
+    "marketing": {
+      "label": "marketing"
+    }
+  },
+  "conditions": {
+    "opted_out": "The user has opted out"
+  },
+  "rules": [
+    {
+      "id": "R1",
+      "segment": "PP-001",
+      "quote": "If you have opted out, we do not use your email address for marketing, unless you have not opted out.",
+      "modality": "must_not",
+      "actor": "service",
+      "action": "use",
+      "data": "email",
+      "purpose": "marketing",
+      "when": "opted_out",
+      "unless": [
+        {
+          "not": "opted_out"
+        }
+      ]
+    }
+  ]
+}

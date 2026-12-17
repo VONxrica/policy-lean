@@ -1,0 +1,89 @@
+{
+  "schema": "policy-lean/v0.1",
+  "documents": [
+    {
+      "id": "PP",
+      "title": "privacy.md",
+      "file": "sources/PP.txt",
+      "sha256": "b4721e2a675c554ac23a27bb6be8efee4b5d4db94a73ed3cf4a85000cd2a788c"
+    }
+  ],
+  "actors": {
+    "service": "We (the service)"
+  },
+  "actions": {
+    "share": {
+      "label": "share"
+    }
+  },
+  "data": {
+    "email": {
+      "label": "email address"
+    },
+    "phone": {
+      "label": "phone number"
+    }
+  },
+  "recipients": {
+    "partners": {
+      "label": "partners"
+    }
+  },
+  "conditions": {
+    "free": "The account is on the free plan",
+    "premium": "The account is on the premium plan"
+  },
+  "facts": [
+    {
+      "id": "F1",
+      "holds": {
+        "any": [
+          "free",
+          "premium"
+        ]
+      },
+      "basis": {
+        "segment": "PP-004",
+        "quote": "Every account is on the free plan or the premium plan."
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "segment": "PP-001",
+      "quote": "We share your email address and phone number with partners.",
+      "modality": "does",
+      "actor": "service",
+      "action": "share",
+      "data": [
+        "email",
+        "phone"
+      ],
+      "data_scope": "each",
+      "recipient": "partners"
+    },
+    {
+      "id": "R2",
+      "segment": "PP-002",
+      "quote": "On the free plan, we do not share your email address with partners.",
+      "modality": "must_not",
+      "actor": "service",
+      "action": "share",
+      "data": "email",
+      "recipient": "partners",
+      "when": "free"
+    },
+    {
+      "id": "R3",
+      "segment": "PP-003",
+      "quote": "On the premium plan, we do not share your phone number with partners.",
+      "modality": "must_not",
+      "actor": "service",
+      "action": "share",
+      "data": "phone",
+      "recipient": "partners",
+      "when": "premium"
+    }
+  ]
+}

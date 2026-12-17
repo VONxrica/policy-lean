@@ -1,0 +1,85 @@
+{
+  "schema": "policy-lean/v0.1",
+  "documents": [
+    {
+      "id": "PP",
+      "title": "privacy.md",
+      "file": "sources/PP.txt",
+      "sha256": "38fe9300c57af99cca6e42eeb8a69b4b17e463b358a6872479742bfc2840b836"
+    }
+  ],
+  "actors": {
+    "service": "We (the service)"
+  },
+  "actions": {
+    "store": {
+      "label": "store"
+    },
+    "use": {
+      "label": "use"
+    }
+  },
+  "data": {
+    "email": {
+      "label": "email address"
+    }
+  },
+  "purposes": {
+    "marketing": {
+      "label": "marketing"
+    }
+  },
+  "conditions": {
+    "opted_out": "The user has opted out"
+  },
+  "events": {
+    "closure": "The user closes the account"
+  },
+  "rules": [
+    {
+      "id": "R1",
+      "segment": "PP-001",
+      "quote": "We store your email address.",
+      "modality": "does",
+      "actor": "service",
+      "action": "store",
+      "data": "email",
+      "data_scope": "every"
+    },
+    {
+      "id": "R2",
+      "segment": "PP-002",
+      "quote": "We delete your email address within 30 days after you close your account.",
+      "modality": "must_not",
+      "actor": "service",
+      "action": "store",
+      "data": "email",
+      "when": {
+        "after": "closure",
+        "from": "30 days"
+      }
+    },
+    {
+      "id": "R3",
+      "segment": "PP-003",
+      "quote": "We use your email address for marketing.",
+      "modality": "does",
+      "actor": "service",
+      "action": "use",
+      "data": "email",
+      "data_scope": "every",
+      "purpose": "marketing"
+    },
+    {
+      "id": "R4",
+      "segment": "PP-004",
+      "quote": "If you opt out, we will not use your email address for marketing.",
+      "modality": "must_not",
+      "actor": "service",
+      "action": "use",
+      "data": "email",
+      "purpose": "marketing",
+      "when": "opted_out"
+    }
+  ]
+}

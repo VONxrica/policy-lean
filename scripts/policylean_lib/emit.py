@@ -1,0 +1,117 @@
+"""Print a model and its theorems as Lean source.
+
+Identifiers are validated names or ids with a fixed prefix, everything else is
+a number. Text from the policy never reaches the Lean file."""
+
+from .ir import DIMENSIONS
+
+# Counted in thousands of small allocations, which are the same on every machine.
+# About 4 GB if one theorem uses all of it; the largest real document took a tenth.
+MAX_STEPS = 50000
+MODALITY = {"must": ".must", "must_not": ".mustNot", "does": ".does",
+            "does_not": ".doesNot", "may": ".may"}
+
+
+def numbers(values):
+    return "[%s]" % ", ".join(str(v) for v in values)
+
+
+def frame(f):
+    return "⟨%s, [%s]⟩" % (numbers(f[0]), ", ".join(
+        "(%d, %s)" % (e, numbers(cuts)) for e, cuts in f[1]))
+
+
+def situation(s):
+    clocks = ", ".join("(%d, %s)" % (e, "none" if t is None else "some %d" % t)
+                       for e, t in sorted(s[1].items()))
+    return "(situation %s [%s])" % (numbers(sorted(s[0])), clocks)
+
+
+def optional(situations):
+    return "[%s]" % ", ".join(
+        "none" if s is None else "some " + situation(s) for s in situations)
+
+
+def act(x):
+    return "⟨%s⟩" % ", ".join(str(v) for v in x)
+
+
+class Emitter:
+    def __init__(self, policy):
+        self.policy, self.lines, self.theorems = policy, [], []
+
+    def add(self, *lines):
+        self.lines += lines
+
+    def cond(self, c, model):
+        kind = c[0]
+        if kind == "always":
+            return ".always"
+        if kind == "fact":
+            return "(.fact cond_%s)" % c[1]
+        if kind == "since":
+            hi = "none" if c[3] is None else "(some %d)" % c[3].ticks(model.calendar)
+            return "(.since event_%s %d %s)" % (c[1], c[2].ticks(model.calendar), hi)
+        return "(.%s %s)" % (kind, " ".join(self.cond(x, model) for x in c[1:]))
+
+    def vocabulary(self):
+        p = self.policy
+        for prefix, names in (("actor", p.actors), ("cond", p.conditions), ("event", p.events)):
+            for i, name in enumerate(names):
+                self.add("def %s_%s : Nat := %d" % (prefix, name, i))
+        for dim, key in DIMENSIONS:
+            tax = p.taxonomies[key]
+            for name in tax["nodes"]:
+                atoms = tax["atoms"][name]
+                self.add("/-- %s -/" % ", ".join(tax["names"][a] for a in atoms),
+                         "def %s_%s : List Nat := %s" % (dim, name, numbers(atoms)))
+            self.add("def %s_any : List Nat := %s" % (dim, numbers(tax["atoms"]["any"])))
+
+    def selection(self, dim, chosen):
+        names = ["%s_%s" % (dim, n) for n in chosen["names"]]
+        if chosen["scope"] == "each" and len(chosen["parts"]) == len(names):
+            return "[%s]" % ", ".join(names)
+        union = " ++ ".join(names)
+        if chosen["kind"] == "any":
+            union = "%s_any" % dim
+        elif chosen["kind"] == "all_except":
+            union = "%s_any.filter fun a => !(%s).contains a" % (dim, union)
+        return ("every (%s)" if chosen["scope"] == "every" else "[%s]") % union
+
+    def model(self, model, suffix=""):
+        """Definitions for one model. `suffix` distinguishes variants."""
+        for rule in self.policy.rules:
+            self.add(
+                "/-- %s, read from %s -/" % (rule["id"], rule["source"]["segment"]),
+                "def %s%s : Rule where" % (rule["id"], suffix),
+                "  id := %d" % rule["number"],
+                "  modality := %s" % MODALITY[rule["modality"]],
+                "  actor := actor_%s" % rule["actor"],
+                *("  %s := %s" % (field, self.selection(dim, rule["select"][dim]))
+                  for (dim, _), field in zip(DIMENSIONS,
+                                             ("actions", "data", "purposes", "recipients"))),
+                "  general := %s" % str(rule["id"] in model.general).lower(),
+                "  cond := %s" % self.cond(rule["when"], model),
+                "  exceptions := [%s]" % ", ".join(self.cond(c, model) for c in rule["unless"]),
+                "  overrides := %s" % numbers(int(o["rule"][1:]) for o in rule["overrides"]), "")
+        kept = {f for f, _ in model.facts}
+        facts = [f for f in self.policy.facts if f["id"] in kept]
+        for f in facts:
+            self.add("def %s%s : Cond := %s" % (f["id"], suffix, self.cond(f["cond"], model)))
+        self.add("def %s : Policy where" % model.name,
+                 "  rules := [%s]" % ", ".join(r["id"] + suffix for r in self.policy.rules),
+                 "  facts := [%s]" % ", ".join(f["id"] + suffix for f in facts), "")
+
+    def theorem(self, name, statement, proof, finish=" (by decide +kernel)"):
+        self.theorems.append({"name": name, "statement": statement})
+        self.add("theorem %s : %s :=" % (name, statement), "  %s%s" % (proof, finish), "")
+
+    def finish(self):
+        self.add("/-! Axioms behind each result -/", "")
+        self.add(*("#print axioms %s" % t["name"] for t in self.theorems))
+        head = ["import PolicyLean", "",
+                "/-! Generated by PolicyLean from policy.json. Do not edit: `recheck`",
+                "regenerates this file and rejects any difference. Times are in hours. -/", "",
+                "open PolicyLean", "namespace Generated",
+                "set_option maxRecDepth 100000", "set_option maxHeartbeats %d" % MAX_STEPS, ""]
+        return "\n".join(head + self.lines + ["", "end Generated", ""])

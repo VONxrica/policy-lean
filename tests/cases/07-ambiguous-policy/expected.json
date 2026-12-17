@@ -1,0 +1,8 @@
+{
+  "why": "No number is stated, so none may be invented.",
+  "status": "AMBIGUOUS",
+  "checks": {
+    "demand R1": "VERIFIED",
+    "all rules together": "VERIFIED"
+  }
+}

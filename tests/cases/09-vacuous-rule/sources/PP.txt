@@ -1,0 +1,5 @@
+Every account belongs to an adult.
+
+If the account does not belong to an adult, we must store a parental consent form.
+
+We do not store parental consent forms.

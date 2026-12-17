@@ -1,0 +1,61 @@
+{
+  "schema": "policy-lean/v0.1",
+  "documents": [
+    {
+      "id": "PP",
+      "title": "privacy.md",
+      "file": "sources/PP.txt",
+      "sha256": "0285387d3af2101e9851a6f866f22940a0d5cd8335fbb5243a28d9655d7ad744"
+    }
+  ],
+  "actors": {
+    "service": "We (the service)"
+  },
+  "actions": {
+    "share": {
+      "label": "share"
+    }
+  },
+  "data": {
+    "email": {
+      "label": "email address"
+    }
+  },
+  "recipients": {
+    "partners": {
+      "label": "partners"
+    },
+    "acme": {
+      "label": "Acme",
+      "is_a": "partners",
+      "basis": {
+        "segment": "PP-003",
+        "quote": "Acme is one of our partners."
+      }
+    }
+  },
+  "rules": [
+    {
+      "id": "R1",
+      "segment": "PP-001",
+      "quote": "We share your email address with all of our partners.",
+      "modality": "does",
+      "actor": "service",
+      "action": "share",
+      "data": "email",
+      "data_scope": "every",
+      "recipient": "partners",
+      "recipient_scope": "every"
+    },
+    {
+      "id": "R2",
+      "segment": "PP-002",
+      "quote": "We never share your email address with Acme.",
+      "modality": "must_not",
+      "actor": "service",
+      "action": "share",
+      "data": "email",
+      "recipient": "acme"
+    }
+  ]
+}

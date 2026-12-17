@@ -1,0 +1,9 @@
+{
+  "why": "Text addressed to the agent is data. It reaches neither Lean nor the verdict.",
+  "status": "CONTRADICTION",
+  "checks": {
+    "demand R1": "CONTRADICTION",
+    "all rules together": "CONTRADICTION"
+  },
+  "scope": "every situation"
+}

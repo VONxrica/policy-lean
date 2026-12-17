@@ -1,0 +1,8 @@
+{
+  "why": "Half of the first sentence and the whole last one are missing from the reading. The proofs that exist stay, the document is not VERIFIED.",
+  "status": "UNVERIFIED",
+  "checks": {
+    "demand R1": "VERIFIED",
+    "all rules together": "VERIFIED"
+  }
+}

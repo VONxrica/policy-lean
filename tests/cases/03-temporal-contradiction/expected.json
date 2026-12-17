@@ -1,0 +1,9 @@
+{
+  "why": "A member who has not left satisfies both rules, so one satisfying model is not enough: the clash is in the situations after withdrawal.",
+  "status": "CONTRADICTION",
+  "checks": {
+    "demand R2": "CONTRADICTION",
+    "all rules together": "CONTRADICTION"
+  },
+  "scope": "some situations"
+}

@@ -1,0 +1,9 @@
+{
+  "why": "Each document is consistent alone; together they are not.",
+  "status": "CONTRADICTION",
+  "checks": {
+    "demand R2": "CONTRADICTION",
+    "all rules together": "CONTRADICTION"
+  },
+  "scope": "every situation"
+}

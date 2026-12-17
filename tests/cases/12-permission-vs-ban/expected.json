@@ -1,0 +1,8 @@
+{
+  "why": "Both rules can be kept by not sharing, but the text grants and denies the same thing. A reader cannot know which prevails.",
+  "status": "AMBIGUOUS",
+  "checks": {
+    "permission R1": "AMBIGUOUS",
+    "all rules together": "VERIFIED"
+  }
+}

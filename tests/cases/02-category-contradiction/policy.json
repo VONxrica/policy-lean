@@ -1,0 +1,57 @@
+{
+  "schema": "policy-lean/v0.1",
+  "documents": [
+    {
+      "id": "PP",
+      "title": "privacy.md",
+      "file": "sources/PP.txt",
+      "sha256": "af051e105d8f3364d9970ab72c8f43afe47c1854787113b8572db1152c256f41"
+    }
+  ],
+  "actors": {
+    "service": "We (the service)"
+  },
+  "actions": {
+    "collect": {
+      "label": "collect"
+    }
+  },
+  "data": {
+    "personal_info": {
+      "label": "personal information"
+    },
+    "email": {
+      "label": "email address",
+      "is_a": "personal_info",
+      "basis": {
+        "segment": "PP-001",
+        "quote": "Personal information includes your email address."
+      }
+    }
+  },
+  "conditions": {
+    "signing_up": "The user is signing up"
+  },
+  "rules": [
+    {
+      "id": "R1",
+      "segment": "PP-002",
+      "quote": "We never collect personal information.",
+      "modality": "must_not",
+      "actor": "service",
+      "action": "collect",
+      "data": "personal_info"
+    },
+    {
+      "id": "R2",
+      "segment": "PP-003",
+      "quote": "When you sign up, we collect your email address.",
+      "modality": "does",
+      "actor": "service",
+      "action": "collect",
+      "data": "email",
+      "data_scope": "every",
+      "when": "signing_up"
+    }
+  ]
+}

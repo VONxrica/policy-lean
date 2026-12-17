@@ -1,0 +1,7 @@
+Contact details are your email address or your phone number, nothing else.
+
+We must collect contact details from every user.
+
+We never collect email addresses.
+
+We never collect phone numbers.

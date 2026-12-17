@@ -1,0 +1,74 @@
+{
+  "schema": "policy-lean/v0.1",
+  "documents": [
+    {
+      "id": "PP",
+      "title": "privacy.md",
+      "file": "sources/PP.txt",
+      "sha256": "e635043ecd99e44bc59ec6c0c8de14300bf51e108065708a039c20298082196a"
+    }
+  ],
+  "actors": {
+    "service": "We (the service)"
+  },
+  "actions": {
+    "use": {
+      "label": "use"
+    }
+  },
+  "data": {
+    "email": {
+      "label": "email address"
+    }
+  },
+  "purposes": {
+    "marketing": {
+      "label": "marketing"
+    }
+  },
+  "conditions": {
+    "consent": "The user has consented",
+    "adult": "The user is an adult",
+    "guardian": "A guardian has agreed"
+  },
+  "facts": [
+    {
+      "id": "F1",
+      "holds": {
+        "any": [
+          "adult",
+          "guardian"
+        ]
+      },
+      "basis": {
+        "segment": "PP-003",
+        "quote": "You are an adult or your guardian has agreed."
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "segment": "PP-001",
+      "quote": "We use your email address for marketing.",
+      "modality": "does",
+      "actor": "service",
+      "action": "use",
+      "data": "email",
+      "purpose": "marketing"
+    },
+    {
+      "id": "R2",
+      "segment": "PP-002",
+      "quote": "If you have not consented, we do not use your email address for marketing.",
+      "modality": "must_not",
+      "actor": "service",
+      "action": "use",
+      "data": "email",
+      "purpose": "marketing",
+      "when": {
+        "not": "consent"
+      }
+    }
+  ]
+}

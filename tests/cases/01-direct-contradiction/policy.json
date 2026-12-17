@@ -1,0 +1,45 @@
+{
+  "schema": "policy-lean/v0.1",
+  "documents": [
+    {
+      "id": "PP",
+      "title": "privacy.md",
+      "file": "sources/PP.txt",
+      "sha256": "3459d0722301698b4ec5ec6b289f0a6eba6dbb8ce0a367c7a7b3be5bf8ebe0d1"
+    }
+  ],
+  "actors": {
+    "service": "We (the service)"
+  },
+  "actions": {
+    "collect": {
+      "label": "collect"
+    }
+  },
+  "data": {
+    "location": {
+      "label": "location data"
+    }
+  },
+  "rules": [
+    {
+      "id": "R1",
+      "segment": "PP-001",
+      "quote": "We collect your location data.",
+      "modality": "does",
+      "actor": "service",
+      "action": "collect",
+      "data": "location",
+      "data_scope": "every"
+    },
+    {
+      "id": "R2",
+      "segment": "PP-002",
+      "quote": "We do not collect your location data.",
+      "modality": "does_not",
+      "actor": "service",
+      "action": "collect",
+      "data": "location"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "why": "One year is exactly 12 months; no false alarm.",
+  "status": "VERIFIED",
+  "checks": {
+    "demand R1": "VERIFIED",
+    "all rules together": "VERIFIED"
+  }
+}

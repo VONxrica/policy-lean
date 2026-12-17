@@ -1,0 +1,68 @@
+{
+  "schema": "policy-lean/v0.1",
+  "documents": [
+    {
+      "id": "PP",
+      "title": "privacy.md",
+      "file": "sources/PP.txt",
+      "sha256": "e4f39b06b8738528c6817223c7a4ebd6182a1edfd6c6798122f9f7920dd2c810"
+    }
+  ],
+  "actors": {
+    "service": "We (the service)"
+  },
+  "actions": {
+    "store": {
+      "label": "store"
+    }
+  },
+  "data": {
+    "name": {
+      "label": "name"
+    }
+  },
+  "conditions": {
+    "paying": "The user is a paying user"
+  },
+  "facts": [
+    {
+      "id": "F1",
+      "holds": "paying",
+      "basis": {
+        "segment": "PP-001",
+        "quote": "Every user is a paying user."
+      }
+    },
+    {
+      "id": "F2",
+      "holds": {
+        "not": "paying"
+      },
+      "basis": {
+        "segment": "PP-002",
+        "quote": "No user is a paying user."
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "segment": "PP-003",
+      "quote": "We store your name.",
+      "modality": "does",
+      "actor": "service",
+      "action": "store",
+      "data": "name",
+      "data_scope": "every"
+    },
+    {
+      "id": "R2",
+      "segment": "PP-004",
+      "quote": "We do not store your name.",
+      "modality": "does_not",
+      "actor": "service",
+      "action": "store",
+      "data": "name"
+    }
+  ]
+}

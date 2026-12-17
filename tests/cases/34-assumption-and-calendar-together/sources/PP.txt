@@ -1,0 +1,3 @@
+On plan A we keep your email address for 30 days after you close your account.
+
+On plan B we delete your email address one month after you close your account.

@@ -1,0 +1,9 @@
+{
+  "why": "The email part can be kept. The phone part never can, and the list promises both.",
+  "status": "CONTRADICTION",
+  "checks": {
+    "demand R1": "CONTRADICTION",
+    "all rules together": "CONTRADICTION"
+  },
+  "scope": "every situation"
+}

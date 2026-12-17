@@ -1,0 +1,9 @@
+{
+  "why": "'다만' makes the second clause an exception to the first; it must not be reported as a contradiction.",
+  "status": "VERIFIED",
+  "checks": {
+    "demand R2": "VERIFIED",
+    "exception applies R2,R1": "VERIFIED",
+    "all rules together": "VERIFIED"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schema": "policy-lean/v0.1",
+  "documents": [
+    {
+      "id": "PP",
+      "title": "privacy.md",
+      "file": "sources/PP.txt",
+      "sha256": "1afc987271910b31d2a44f7df700e1faf5e3566108581540fb20607a4314ae6e"
+    }
+  ],
+  "actors": {
+    "service": "We (the service)"
+  },
+  "actions": {
+    "collect": {
+      "label": "collect"
+    }
+  },
+  "data": {
+    "email": {
+      "label": "email address"
+    }
+  },
+  "rules": [
+    {
+      "id": "R1",
+      "segment": "PP-001",
+      "quote": "We may collect your email address.",
+      "modality": "may",
+      "actor": "service",
+      "action": "collect",
+      "data": "email",
+      "data_scope": "every"
+    },
+    {
+      "id": "R2",
+      "segment": "PP-002",
+      "quote": "At present we do not collect your email address.",
+      "modality": "does_not",
+      "actor": "service",
+      "action": "collect",
+      "data": "email"
+    }
+  ]
+}

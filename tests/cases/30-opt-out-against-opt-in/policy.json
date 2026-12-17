@@ -1,0 +1,61 @@
+{
+  "schema": "policy-lean/v0.1",
+  "documents": [
+    {
+      "id": "PP",
+      "title": "privacy.md",
+      "file": "sources/PP.txt",
+      "sha256": "7f340a2a02186a4cb5b77065fd1d148736699823b829b026fe7c035033062aef"
+    }
+  ],
+  "actors": {
+    "service": "We (the service)"
+  },
+  "actions": {
+    "share": {
+      "label": "share"
+    }
+  },
+  "data": {
+    "email": {
+      "label": "email address"
+    }
+  },
+  "recipients": {
+    "advertisers": {
+      "label": "advertisers"
+    }
+  },
+  "conditions": {
+    "opted_out": "The user has opted out",
+    "opted_in": "The user has opted in"
+  },
+  "rules": [
+    {
+      "id": "R1",
+      "segment": "PP-001",
+      "quote": "Unless you opt out, we share your email address with advertisers.",
+      "modality": "does",
+      "actor": "service",
+      "action": "share",
+      "data": "email",
+      "recipient": "advertisers",
+      "unless": [
+        "opted_out"
+      ]
+    },
+    {
+      "id": "R2",
+      "segment": "PP-002",
+      "quote": "We do not share your email address with advertisers unless you opt in.",
+      "modality": "must_not",
+      "actor": "service",
+      "action": "share",
+      "data": "email",
+      "recipient": "advertisers",
+      "unless": [
+        "opted_in"
+      ]
+    }
+  ]
+}

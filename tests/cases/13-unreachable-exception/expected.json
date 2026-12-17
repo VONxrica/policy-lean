@@ -1,0 +1,8 @@
+{
+  "why": "The exception contradicts the condition of its own rule.",
+  "status": "UNVERIFIED",
+  "checks": {
+    "exception applies R1": "UNVERIFIED",
+    "rule applies R1": "VERIFIED"
+  }
+}

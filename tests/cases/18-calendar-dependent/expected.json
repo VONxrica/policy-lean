@@ -1,0 +1,8 @@
+{
+  "why": "One month is longer than 30 days in some months only.",
+  "status": "AMBIGUOUS",
+  "checks": {
+    "demand R1": "AMBIGUOUS",
+    "all rules together": "AMBIGUOUS"
+  }
+}

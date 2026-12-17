@@ -1,0 +1,43 @@
+{
+  "schema": "policy-lean/v0.1",
+  "documents": [
+    {
+      "id": "PP",
+      "title": "privacy.md",
+      "file": "sources/PP.txt",
+      "sha256": "ff7a0989de098a56b8e0a9a2d5a77833f433330d2c35371f25dd1c5016d1fac9"
+    }
+  ],
+  "actors": {
+    "service": "We (the service)"
+  },
+  "actions": {
+    "collect": {
+      "label": "collect"
+    }
+  },
+  "data": {
+    "email": {
+      "label": "email address"
+    }
+  },
+  "rules": [
+    {
+      "id": "R1",
+      "segment": "PP-001",
+      "quote": "We collect your email address.",
+      "modality": "does",
+      "actor": "service",
+      "action": "collect",
+      "data": "email",
+      "data_scope": "every"
+    }
+  ],
+  "set_aside": [
+    {
+      "segment": "PP-002",
+      "kind": "ambiguous",
+      "reason": "'Reasonable period' has no stated length."
+    }
+  ]
+}

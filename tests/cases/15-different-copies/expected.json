@@ -1,0 +1,8 @@
+{
+  "why": "Deleting one copy and keeping another is consistent.",
+  "status": "VERIFIED",
+  "checks": {
+    "demand R2": "VERIFIED",
+    "all rules together": "VERIFIED"
+  }
+}

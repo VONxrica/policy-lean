@@ -1,0 +1,166 @@
+{
+  "schema": "policy-lean/v0.1",
+  "documents": [
+    {
+      "id": "PP",
+      "title": "privacy.md",
+      "file": "sources/PP.txt",
+      "sha256": "121878a3cfeadbb63a4e4ad29b32d75177bc1a7762b213d7d905a232b25d7d15"
+    }
+  ],
+  "assumptions": {
+    "A1": "Selling data is one way of sharing it."
+  },
+  "actors": {
+    "service": "We (the service)"
+  },
+  "actions": {
+    "collect": {
+      "label": "collect"
+    },
+    "store": {
+      "label": "store"
+    },
+    "use": {
+      "label": "use"
+    },
+    "share": {
+      "label": "share"
+    },
+    "sell": {
+      "label": "sell",
+      "is_a": "share",
+      "basis": {
+        "assumption": "A1"
+      }
+    }
+  },
+  "data": {
+    "personal_info": {
+      "label": "personal information",
+      "exhaustive": {
+        "segment": "PP-008",
+        "quote": "Personal information means your name and email address."
+      }
+    },
+    "name": {
+      "label": "name",
+      "is_a": "personal_info",
+      "basis": {
+        "segment": "PP-008",
+        "quote": "Personal information means your name and email address."
+      }
+    },
+    "email": {
+      "label": "email address",
+      "is_a": "personal_info",
+      "basis": {
+        "segment": "PP-008",
+        "quote": "Personal information means your name and email address."
+      }
+    }
+  },
+  "purposes": {
+    "marketing": {
+      "label": "marketing"
+    }
+  },
+  "recipients": {
+    "payment_processor": {
+      "label": "payment processor"
+    }
+  },
+  "conditions": {
+    "creating_account": "The user is creating an account",
+    "opted_in": "The user has opted in to marketing",
+    "purchase": "The user makes a purchase"
+  },
+  "events": {
+    "closure": "The user closes the account"
+  },
+  "rules": [
+    {
+      "id": "R1",
+      "segment": "PP-002",
+      "quote": "We collect your name and email address when you create an account.",
+      "modality": "does",
+      "actor": "service",
+      "action": "collect",
+      "data": [
+        "name",
+        "email"
+      ],
+      "data_scope": "every",
+      "when": "creating_account"
+    },
+    {
+      "id": "R2",
+      "segment": "PP-003",
+      "quote": "We use your email address for marketing only if you have opted in.",
+      "modality": "must_not",
+      "actor": "service",
+      "action": "use",
+      "data": "email",
+      "purpose": "marketing",
+      "unless": [
+        "opted_in"
+      ]
+    },
+    {
+      "id": "R3",
+      "segment": "PP-004",
+      "quote": "We never sell your personal information.",
+      "modality": "must_not",
+      "actor": "service",
+      "action": "sell",
+      "data": "personal_info"
+    },
+    {
+      "id": "R4",
+      "segment": "PP-005",
+      "quote": "We share your personal information with our payment processor when you make a purchase.",
+      "modality": "does",
+      "actor": "service",
+      "action": "share",
+      "data": "personal_info",
+      "data_scope": "every",
+      "recipient": "payment_processor",
+      "when": "purchase"
+    },
+    {
+      "id": "R5",
+      "segment": "PP-006",
+      "quote": "While your account is open, we store your personal information.",
+      "modality": "does",
+      "actor": "service",
+      "action": "store",
+      "data": "personal_info",
+      "data_scope": "every",
+      "when": {
+        "not": {
+          "after": "closure"
+        }
+      }
+    },
+    {
+      "id": "R6",
+      "segment": "PP-007",
+      "quote": "We delete your personal information within 30 days after you close your account.",
+      "modality": "must_not",
+      "actor": "service",
+      "action": "store",
+      "data": "personal_info",
+      "when": {
+        "after": "closure",
+        "from": "30 days"
+      }
+    }
+  ],
+  "set_aside": [
+    {
+      "segment": "PP-001",
+      "kind": "non_normative",
+      "reason": "Title"
+    }
+  ]
+}

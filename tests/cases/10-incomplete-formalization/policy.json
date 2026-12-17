@@ -1,0 +1,48 @@
+{
+  "schema": "policy-lean/v0.1",
+  "documents": [
+    {
+      "id": "PP",
+      "title": "privacy.md",
+      "file": "sources/PP.txt",
+      "sha256": "f464a6b923a40776801a5063c58ed1e04ddb91e2f5d5ecda3f5272ef98a892ad"
+    }
+  ],
+  "actors": {
+    "service": "We (the service)"
+  },
+  "actions": {
+    "collect": {
+      "label": "collect"
+    },
+    "share": {
+      "label": "share"
+    }
+  },
+  "data": {
+    "email": {
+      "label": "email address"
+    }
+  },
+  "rules": [
+    {
+      "id": "R1",
+      "segment": "PP-001",
+      "quote": "We collect your email address",
+      "modality": "does",
+      "actor": "service",
+      "action": "collect",
+      "data": "email",
+      "data_scope": "every"
+    },
+    {
+      "id": "R2",
+      "segment": "PP-002",
+      "quote": "We never share your email address.",
+      "modality": "must_not",
+      "actor": "service",
+      "action": "share",
+      "data": "email"
+    }
+  ]
+}

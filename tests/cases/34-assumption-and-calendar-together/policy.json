@@ -1,0 +1,88 @@
+{
+  "schema": "policy-lean/v0.1",
+  "documents": [
+    {
+      "id": "PP",
+      "title": "privacy.md",
+      "file": "sources/PP.txt",
+      "sha256": "9f008712e2c3b3cc03da5cc549d7fd05e8c0f6709e9f33a2abdd63659961bd87"
+    }
+  ],
+  "actors": {
+    "service": "We (the service)"
+  },
+  "actions": {
+    "store": {
+      "label": "store"
+    }
+  },
+  "assumptions": {
+    "A1": "Nobody has both plans."
+  },
+  "data": {
+    "email": {
+      "label": "email address"
+    }
+  },
+  "conditions": {
+    "plan_a": "The user is on plan A",
+    "plan_b": "The user is on plan B"
+  },
+  "events": {
+    "closure": "The user closes the account"
+  },
+  "facts": [
+    {
+      "id": "F1",
+      "holds": {
+        "not": {
+          "all": [
+            "plan_a",
+            "plan_b"
+          ]
+        }
+      },
+      "basis": {
+        "assumption": "A1"
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "segment": "PP-001",
+      "quote": "On plan A we keep your email address for 30 days after you close your account.",
+      "modality": "must",
+      "actor": "service",
+      "action": "store",
+      "data": "email",
+      "when": {
+        "all": [
+          "plan_a",
+          {
+            "after": "closure",
+            "until": "30 days"
+          }
+        ]
+      }
+    },
+    {
+      "id": "R2",
+      "segment": "PP-002",
+      "quote": "On plan B we delete your email address one month after you close your account.",
+      "modality": "must_not",
+      "actor": "service",
+      "action": "store",
+      "data": "email",
+      "when": {
+        "all": [
+          "plan_b",
+          {
+            "after": "closure",
+            "from": "1 month"
+          }
+        ]
+      }
+    }
+  ]
+}

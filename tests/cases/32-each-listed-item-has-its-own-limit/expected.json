@@ -1,0 +1,8 @@
+{
+  "why": "Each item can be stored in some situation, so the statement is limited, as in case 23.",
+  "status": "VERIFIED",
+  "checks": {
+    "demand R1": "VERIFIED",
+    "all rules together": "VERIFIED"
+  }
+}

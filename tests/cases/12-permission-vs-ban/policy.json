@@ -1,0 +1,51 @@
+{
+  "schema": "policy-lean/v0.1",
+  "documents": [
+    {
+      "id": "PP",
+      "title": "privacy.md",
+      "file": "sources/PP.txt",
+      "sha256": "3037ed30ae853e5078d5eb10b72b5febdb12690f6e26c03c656caacae24cc6f2"
+    }
+  ],
+  "actors": {
+    "service": "We (the service)"
+  },
+  "actions": {
+    "share": {
+      "label": "share"
+    }
+  },
+  "data": {
+    "email": {
+      "label": "email address"
+    }
+  },
+  "recipients": {
+    "partners": {
+      "label": "partners"
+    }
+  },
+  "rules": [
+    {
+      "id": "R1",
+      "segment": "PP-001",
+      "quote": "We may share your email address with partners.",
+      "modality": "may",
+      "actor": "service",
+      "action": "share",
+      "data": "email",
+      "data_scope": "every",
+      "recipient": "partners"
+    },
+    {
+      "id": "R2",
+      "segment": "PP-002",
+      "quote": "We must never share your email address.",
+      "modality": "must_not",
+      "actor": "service",
+      "action": "share",
+      "data": "email"
+    }
+  ]
+}

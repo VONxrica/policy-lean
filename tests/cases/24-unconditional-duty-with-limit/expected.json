@@ -1,0 +1,8 @@
+{
+  "why": "A duty without conditions may or may not end with the account. The text does not say.",
+  "status": "AMBIGUOUS",
+  "checks": {
+    "demand R1": "AMBIGUOUS",
+    "all rules together": "AMBIGUOUS"
+  }
+}

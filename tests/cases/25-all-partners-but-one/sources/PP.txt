@@ -1,0 +1,5 @@
+We share your email address with all of our partners.
+
+We never share your email address with Acme.
+
+Acme is one of our partners.

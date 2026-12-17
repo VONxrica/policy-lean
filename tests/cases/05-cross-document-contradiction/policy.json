@@ -1,0 +1,68 @@
+{
+  "schema": "policy-lean/v0.1",
+  "documents": [
+    {
+      "id": "PP",
+      "title": "privacy.md",
+      "file": "sources/PP.txt",
+      "sha256": "a19418087826996c83d155c5aa67b7ed97a161c68276066c5ba3640caaeb7c30"
+    },
+    {
+      "id": "TOS",
+      "title": "terms.md",
+      "file": "sources/TOS.txt",
+      "sha256": "5214d47ad0c592fa62cbe7fc18ef8180d3d5a10f8a784c3e109d005966f4e048"
+    }
+  ],
+  "assumptions": {
+    "A1": "Usage data in the terms is part of 'your data' in the privacy policy."
+  },
+  "actors": {
+    "service": "We (the service)"
+  },
+  "actions": {
+    "share": {
+      "label": "share"
+    }
+  },
+  "data": {
+    "user_data": {
+      "label": "your data"
+    },
+    "usage_data": {
+      "label": "usage data",
+      "is_a": "user_data",
+      "basis": {
+        "assumption": "A1"
+      }
+    }
+  },
+  "recipients": {
+    "advertisers": {
+      "label": "advertisers"
+    }
+  },
+  "rules": [
+    {
+      "id": "R1",
+      "segment": "PP-001",
+      "quote": "We never share your data with advertisers.",
+      "modality": "must_not",
+      "actor": "service",
+      "action": "share",
+      "data": "user_data",
+      "recipient": "advertisers"
+    },
+    {
+      "id": "R2",
+      "segment": "TOS-001",
+      "quote": "You agree that we share your usage data with advertisers.",
+      "modality": "does",
+      "actor": "service",
+      "action": "share",
+      "data": "usage_data",
+      "data_scope": "every",
+      "recipient": "advertisers"
+    }
+  ]
+}

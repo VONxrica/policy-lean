@@ -1,0 +1,7 @@
+Every user is a paying user.
+
+No user is a paying user.
+
+We store your name.
+
+We do not store your name.

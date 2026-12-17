@@ -1,0 +1,8 @@
+{
+  "why": "Neither the assumption nor the length of February matters alone; both together do.",
+  "status": "AMBIGUOUS",
+  "checks": {
+    "demand R1": "AMBIGUOUS",
+    "all rules together": "AMBIGUOUS"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "schema": "policy-lean/v0.1",
+  "documents": [
+    {
+      "id": "PP",
+      "title": "개인정보처리방침.md",
+      "file": "sources/PP.txt",
+      "sha256": "fcaf6696a1e415f1bd09d441d4fce2208da31b52af3001405b3ea7c3976fc725"
+    }
+  ],
+  "assumptions": {
+    "A1": "'지체 없이'를 탈퇴 시점부터 보관하지 않는 것으로 읽었다."
+  },
+  "actors": {
+    "service": "회사"
+  },
+  "actions": {
+    "store": {
+      "label": "보관"
+    }
+  },
+  "data": {
+    "personal_info": {
+      "label": "개인정보"
+    },
+    "transactions": {
+      "label": "거래 기록",
+      "is_a": "personal_info",
+      "basis": {
+        "segment": "PP-003",
+        "quote": "거래 기록은 개인정보에 포함됩니다."
+      }
+    }
+  },
+  "events": {
+    "withdrawal": "회원 탈퇴"
+  },
+  "rules": [
+    {
+      "id": "R1",
+      "segment": "PP-001",
+      "quote": "회사는 회원 탈퇴 시 지체 없이 개인정보를 파기합니다.",
+      "modality": "must_not",
+      "actor": "service",
+      "action": "store",
+      "data": "personal_info",
+      "when": {
+        "after": "withdrawal"
+      },
+      "assumptions": [
+        "A1"
+      ]
+    },
+    {
+      "id": "R2",
+      "segment": "PP-002",
+      "quote": "다만, 거래 기록은 회원 탈퇴 후 5년간 보관합니다.",
+      "modality": "must",
+      "actor": "service",
+      "action": "store",
+      "data": "transactions",
+      "data_scope": "every",
+      "when": {
+        "after": "withdrawal",
+        "until": "5 years"
+      },
+      "overrides": [
+        {
+          "rule": "R1",
+          "basis": {
+            "segment": "PP-002",
+            "quote": "다만, 거래 기록은"
+          }
+        }
+      ]
+    }
+  ]
+}

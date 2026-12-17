@@ -1,0 +1,8 @@
+{
+  "why": "Two different actors. The pair is listed as not compared so that a reader can object.",
+  "status": "VERIFIED",
+  "checks": {
+    "demand R2": "VERIFIED",
+    "all rules together": "VERIFIED"
+  }
+}

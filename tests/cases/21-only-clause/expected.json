@@ -1,0 +1,10 @@
+{
+  "why": "'Only' excludes everything that is not listed.",
+  "status": "CONTRADICTION",
+  "checks": {
+    "demand R1": "VERIFIED",
+    "demand R3": "CONTRADICTION",
+    "all rules together": "CONTRADICTION"
+  },
+  "scope": "every situation"
+}

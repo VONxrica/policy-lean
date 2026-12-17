@@ -1,0 +1,165 @@
+{
+  "schema": "policy-lean/v0.1",
+  "documents": [
+    {
+      "id": "PP",
+      "title": "ko.md",
+      "file": "sources/PP.txt",
+      "sha256": "cf4d6629c3e783c5530639d879935bc81379ccc2592caa7347836af0319e73b2"
+    }
+  ],
+  "actors": {
+    "service": "회사"
+  },
+  "actions": {
+    "collect": {
+      "label": "수집"
+    },
+    "store": {
+      "label": "보관"
+    },
+    "share": {
+      "label": "제공"
+    }
+  },
+  "data": {
+    "personal_info": {
+      "label": "개인정보",
+      "exhaustive": {
+        "segment": "PP-004",
+        "quote": "이메일 주소, 이름, 결제 기록을 \"개인정보\"라 합니다."
+      }
+    },
+    "email": {
+      "label": "이메일 주소",
+      "is_a": "personal_info",
+      "basis": {
+        "segment": "PP-004",
+        "quote": "이메일 주소, 이름, 결제 기록을 \"개인정보\"라 합니다."
+      }
+    },
+    "name": {
+      "label": "이름",
+      "is_a": "personal_info",
+      "basis": {
+        "segment": "PP-004",
+        "quote": "이메일 주소, 이름, 결제 기록을 \"개인정보\"라 합니다."
+      }
+    },
+    "payments": {
+      "label": "결제 기록",
+      "is_a": "personal_info",
+      "basis": {
+        "segment": "PP-004",
+        "quote": "이메일 주소, 이름, 결제 기록을 \"개인정보\"라 합니다."
+      }
+    }
+  },
+  "recipients": {
+    "partners": {
+      "label": "제휴사"
+    }
+  },
+  "conditions": {
+    "joining": "회원 가입 중",
+    "consent": "이용자가 동의함"
+  },
+  "events": {
+    "withdrawal": "회원 탈퇴"
+  },
+  "rules": [
+    {
+      "id": "R1",
+      "segment": "PP-003",
+      "quote": "회사는 회원 가입 시 이메일 주소와 이름을 수집합니다.",
+      "modality": "does",
+      "actor": "service",
+      "action": "collect",
+      "data": [
+        "email",
+        "name"
+      ],
+      "data_scope": "every",
+      "when": "joining"
+    },
+    {
+      "id": "R2",
+      "segment": "PP-006",
+      "quote": "회사는 서비스 제공을 위하여 개인정보를 보관합니다.",
+      "modality": "does",
+      "actor": "service",
+      "action": "store",
+      "data": "personal_info",
+      "data_scope": "every"
+    },
+    {
+      "id": "R3",
+      "segment": "PP-007",
+      "quote": "회원이 탈퇴하면 회사는 개인정보를 즉시 파기합니다.",
+      "modality": "must_not",
+      "actor": "service",
+      "action": "store",
+      "data": "personal_info",
+      "when": {
+        "after": "withdrawal"
+      }
+    },
+    {
+      "id": "R4",
+      "segment": "PP-008",
+      "quote": "다만, 결제 기록은 탈퇴 후 5년간 보관합니다.",
+      "modality": "must",
+      "actor": "service",
+      "action": "store",
+      "data": "payments",
+      "when": {
+        "after": "withdrawal",
+        "until": "5 years"
+      },
+      "overrides": [
+        {
+          "rule": "R3",
+          "basis": {
+            "segment": "PP-008",
+            "quote": "다만, 결제 기록은"
+          }
+        }
+      ]
+    },
+    {
+      "id": "R5",
+      "segment": "PP-010",
+      "quote": "회사는 이용자가 동의한 경우에만 개인정보를 제휴사에 제공합니다.",
+      "modality": "must_not",
+      "actor": "service",
+      "action": "share",
+      "data": "personal_info",
+      "recipient": "partners",
+      "unless": [
+        "consent"
+      ]
+    }
+  ],
+  "set_aside": [
+    {
+      "segment": "PP-001",
+      "kind": "non_normative",
+      "reason": "제목"
+    },
+    {
+      "segment": "PP-002",
+      "kind": "non_normative",
+      "reason": "제목"
+    },
+    {
+      "segment": "PP-005",
+      "kind": "non_normative",
+      "reason": "제목"
+    },
+    {
+      "segment": "PP-009",
+      "kind": "non_normative",
+      "reason": "제목"
+    }
+  ]
+}

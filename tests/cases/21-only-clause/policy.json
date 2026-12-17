@@ -1,0 +1,75 @@
+{
+  "schema": "policy-lean/v0.1",
+  "documents": [
+    {
+      "id": "PP",
+      "title": "privacy.md",
+      "file": "sources/PP.txt",
+      "sha256": "b1873d01b7c45b01bd1484709d5b8c817356cb28a01002b2e657b1731c8ea17c"
+    }
+  ],
+  "actors": {
+    "service": "We (the service)"
+  },
+  "actions": {
+    "collect": {
+      "label": "collect"
+    }
+  },
+  "data": {
+    "name": {
+      "label": "name"
+    },
+    "email": {
+      "label": "email address"
+    },
+    "phone": {
+      "label": "phone number"
+    }
+  },
+  "purposes": {
+    "security": {
+      "label": "security"
+    }
+  },
+  "rules": [
+    {
+      "id": "R1",
+      "segment": "PP-001",
+      "quote": "data we collect is your name and email address.",
+      "modality": "does",
+      "actor": "service",
+      "action": "collect",
+      "data": [
+        "name",
+        "email"
+      ],
+      "data_scope": "every"
+    },
+    {
+      "id": "R2",
+      "segment": "PP-001",
+      "quote": "The only data we collect is your name and email address.",
+      "modality": "must_not",
+      "actor": "service",
+      "action": "collect",
+      "data": {
+        "all_except": [
+          "name",
+          "email"
+        ]
+      }
+    },
+    {
+      "id": "R3",
+      "segment": "PP-002",
+      "quote": "We collect your phone number for security.",
+      "modality": "does",
+      "actor": "service",
+      "action": "collect",
+      "data": "phone",
+      "data_scope": "every",
+      "purpose": "security"
+    }
+  ]
+}

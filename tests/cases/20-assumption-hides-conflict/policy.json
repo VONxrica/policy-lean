@@ -1,0 +1,76 @@
+{
+  "schema": "policy-lean/v0.1",
+  "documents": [
+    {
+      "id": "PP",
+      "title": "privacy.md",
+      "file": "sources/PP.txt",
+      "sha256": "d4461262c8e87dacd6fd9c8faa61161932ff666e911995244408e35335ef2166"
+    }
+  ],
+  "assumptions": {
+    "A1": "Business customers never object."
+  },
+  "actors": {
+    "service": "We (the service)"
+  },
+  "actions": {
+    "share": {
+      "label": "share"
+    }
+  },
+  "data": {
+    "invoices": {
+      "label": "invoices"
+    }
+  },
+  "recipients": {
+    "employer": {
+      "label": "your employer"
+    }
+  },
+  "conditions": {
+    "business": "The user is a business customer",
+    "objects": "The user objects"
+  },
+  "facts": [
+    {
+      "id": "F1",
+      "holds": {
+        "not": {
+          "all": [
+            "business",
+            "objects"
+          ]
+        }
+      },
+      "basis": {
+        "assumption": "A1"
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "segment": "PP-001",
+      "quote": "If you are a business customer, we share your invoices with your employer.",
+      "modality": "does",
+      "actor": "service",
+      "action": "share",
+      "data": "invoices",
+      "data_scope": "every",
+      "recipient": "employer",
+      "when": "business"
+    },
+    {
+      "id": "R2",
+      "segment": "PP-002",
+      "quote": "If you object, we never share your invoices.",
+      "modality": "must_not",
+      "actor": "service",
+      "action": "share",
+      "data": "invoices",
+      "when": "objects"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "why": "Six compatible clauses. 'Sell' is a kind of 'share', and sharing with the processor is not selling.",
+  "status": "VERIFIED",
+  "checks": {
+    "demand R1": "VERIFIED",
+    "demand R4": "VERIFIED",
+    "demand R5": "VERIFIED",
+    "all rules together": "VERIFIED"
+  }
+}

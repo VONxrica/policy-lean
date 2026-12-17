@@ -1,0 +1,9 @@
+{
+  "why": "The text removes the phone number from R1 in so many words; only the email part is left, and it is limited.",
+  "status": "VERIFIED",
+  "checks": {
+    "demand R1": "VERIFIED",
+    "exception applies R2,R1": "VERIFIED",
+    "all rules together": "VERIFIED"
+  }
+}

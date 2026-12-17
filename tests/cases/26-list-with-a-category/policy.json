@@ -1,0 +1,59 @@
+{
+  "schema": "policy-lean/v0.1",
+  "documents": [
+    {
+      "id": "PP",
+      "title": "privacy.md",
+      "file": "sources/PP.txt",
+      "sha256": "39421a6fc09b1ceb99d42fe126b9b9173fd3b3a6982b8cc6bdf73ff640456b65"
+    }
+  ],
+  "actors": {
+    "service": "We (the service)"
+  },
+  "actions": {
+    "collect": {
+      "label": "collect"
+    }
+  },
+  "data": {
+    "name": {
+      "label": "name"
+    },
+    "contact": {
+      "label": "contact details"
+    },
+    "phone": {
+      "label": "phone number",
+      "is_a": "contact",
+      "basis": {
+        "segment": "PP-003",
+        "quote": "Contact details include phone numbers."
+      }
+    }
+  },
+  "rules": [
+    {
+      "id": "R1",
+      "segment": "PP-001",
+      "quote": "We collect your name and contact details.",
+      "modality": "does",
+      "actor": "service",
+      "action": "collect",
+      "data": [
+        "name",
+        "contact"
+      ],
+      "data_scope": "each"
+    },
+    {
+      "id": "R2",
+      "segment": "PP-002",
+      "quote": "We do not collect phone numbers.",
+      "modality": "does_not",
+      "actor": "service",
+      "action": "collect",
+      "data": "phone"
+    }
+  ]
+}

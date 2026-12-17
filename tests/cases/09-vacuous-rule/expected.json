@@ -1,0 +1,10 @@
+{
+  "why": "The second rule can never apply. 'No conflict' would be true but meaningless, so it is not VERIFIED.",
+  "status": "UNVERIFIED",
+  "checks": {
+    "rule applies R1": "UNVERIFIED",
+    "demand R1": "UNVERIFIED",
+    "rule applies R2": "VERIFIED",
+    "all rules together": "VERIFIED"
+  }
+}

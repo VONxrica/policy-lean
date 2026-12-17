@@ -1,0 +1,70 @@
+{
+  "schema": "policy-lean/v0.1",
+  "documents": [
+    {
+      "id": "PP",
+      "title": "privacy.md",
+      "file": "sources/PP.txt",
+      "sha256": "3cd4f899fd3f43ad1f6be5a563be7e04b18416d8f376d7c7b6d6dba7cde207ca"
+    }
+  ],
+  "actors": {
+    "service": "We (the service)"
+  },
+  "actions": {
+    "store": {
+      "label": "store"
+    }
+  },
+  "data": {
+    "email": {
+      "label": "email address"
+    },
+    "phone": {
+      "label": "phone number"
+    }
+  },
+  "conditions": {
+    "by_email": "The user signed up by email"
+  },
+  "events": {
+    "closure": "The user closes the account"
+  },
+  "rules": [
+    {
+      "id": "R1",
+      "segment": "PP-001",
+      "quote": "We store your email address and your phone number.",
+      "modality": "does",
+      "actor": "service",
+      "action": "store",
+      "data": [
+        "email",
+        "phone"
+      ],
+      "data_scope": "each"
+    },
+    {
+      "id": "R2",
+      "segment": "PP-002",
+      "quote": "If you sign up by email, we delete your phone number.",
+      "modality": "must_not",
+      "actor": "service",
+      "action": "store",
+      "data": "phone",
+      "when": "by_email"
+    },
+    {
+      "id": "R3",
+      "segment": "PP-003",
+      "quote": "After you close your account, we delete your email address.",
+      "modality": "must_not",
+      "actor": "service",
+      "action": "store",
+      "data": "email",
+      "when": {
+        "after": "closure"
+      }
+    }
+  ]
+}

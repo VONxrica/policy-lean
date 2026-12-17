@@ -1,0 +1,8 @@
+{
+  "why": "Being allowed to do something is compatible with not doing it.",
+  "status": "VERIFIED",
+  "checks": {
+    "permission R1": "VERIFIED",
+    "all rules together": "VERIFIED"
+  }
+}

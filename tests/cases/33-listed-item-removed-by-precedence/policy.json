@@ -1,0 +1,75 @@
+{
+  "schema": "policy-lean/v0.1",
+  "documents": [
+    {
+      "id": "PP",
+      "title": "privacy.md",
+      "file": "sources/PP.txt",
+      "sha256": "caf03c567adcadbc71c433ad9efba1dd4ff07f1b0c0d510fa0ebbd14436b94cb"
+    }
+  ],
+  "actors": {
+    "service": "We (the service)"
+  },
+  "actions": {
+    "store": {
+      "label": "store"
+    }
+  },
+  "data": {
+    "email": {
+      "label": "email address"
+    },
+    "phone": {
+      "label": "phone number"
+    }
+  },
+  "events": {
+    "closure": "The user closes the account"
+  },
+  "rules": [
+    {
+      "id": "R1",
+      "segment": "PP-001",
+      "quote": "We store your email address and your phone number.",
+      "modality": "does",
+      "actor": "service",
+      "action": "store",
+      "data": [
+        "email",
+        "phone"
+      ],
+      "data_scope": "each"
+    },
+    {
+      "id": "R2",
+      "segment": "PP-002",
+      "quote": "Notwithstanding this, we never store phone numbers.",
+      "modality": "must_not",
+      "actor": "service",
+      "action": "store",
+      "data": "phone",
+      "overrides": [
+        {
+          "rule": "R1",
+          "basis": {
+            "segment": "PP-002",
+            "quote": "Notwithstanding this"
+          }
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "segment": "PP-003",
+      "quote": "After you close your account, we delete your email address.",
+      "modality": "must_not",
+      "actor": "service",
+      "action": "store",
+      "data": "email",
+      "when": {
+        "after": "closure"
+      }
+    }
+  ]
+}

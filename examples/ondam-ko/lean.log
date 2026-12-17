@@ -1,0 +1,16 @@
+'Generated.has_situation' depends on axioms: [propext, Quot.sound]
+'Generated.reach_R1' depends on axioms: [propext, Quot.sound]
+'Generated.reach_R2' depends on axioms: [propext, Quot.sound]
+'Generated.reach_R3' depends on axioms: [propext, Quot.sound]
+'Generated.reach_R4' depends on axioms: [propext, Quot.sound]
+'Generated.reach_R5' depends on axioms: [propext, Quot.sound]
+'Generated.override_R4_R3' depends on axioms: [propext, Quot.sound]
+'Generated.exception_R5_1' depends on axioms: [propext, Quot.sound]
+'Generated.demand_R1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Generated.demand_R2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Generated.demand_R2_met' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Generated.demand_R2_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Generated.demand_R4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Generated.fulfillable' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+leanchecker: exit 0

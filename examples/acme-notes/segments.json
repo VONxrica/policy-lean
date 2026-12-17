@@ -1,0 +1,68 @@
+[
+  {
+    "id": "PP-001",
+    "start": 0,
+    "end": 27,
+    "text": "# Acme Notes Privacy Policy"
+  },
+  {
+    "id": "PP-002",
+    "start": 29,
+    "end": 81,
+    "text": "\"Your data\" means your email address and your notes."
+  },
+  {
+    "id": "PP-003",
+    "start": 83,
+    "end": 130,
+    "text": "We collect your email address when you sign up."
+  },
+  {
+    "id": "PP-004",
+    "start": 131,
+    "end": 182,
+    "text": "We store your data so that you can use the service."
+  },
+  {
+    "id": "PP-005",
+    "start": 183,
+    "end": 247,
+    "text": "When you close your account, we delete your data within 30 days."
+  },
+  {
+    "id": "PP-006",
+    "start": 248,
+    "end": 326,
+    "text": "We never share your data with third parties, except where the law requires it."
+  },
+  {
+    "id": "PP-007",
+    "start": 327,
+    "end": 391,
+    "text": "We only use your email address for marketing if you have agreed."
+  },
+  {
+    "id": "TOS-001",
+    "start": 0,
+    "end": 29,
+    "text": "# Acme Notes Terms of Service"
+  },
+  {
+    "id": "TOS-002",
+    "start": 31,
+    "end": 113,
+    "text": "To handle complaints, we keep your notes for 90 days after you close your account."
+  },
+  {
+    "id": "TOS-003",
+    "start": 114,
+    "end": 170,
+    "text": "We may use your email address for marketing at any time."
+  },
+  {
+    "id": "TOS-004",
+    "start": 171,
+    "end": 290,
+    "text": "We share your email address with our newsletter provider, which is a third party, when you subscribe to the newsletter."
+  }
+]

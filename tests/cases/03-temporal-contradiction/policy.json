@@ -1,0 +1,55 @@
+{
+  "schema": "policy-lean/v0.1",
+  "documents": [
+    {
+      "id": "PP",
+      "title": "개인정보처리방침.md",
+      "file": "sources/PP.txt",
+      "sha256": "80b47f353ea25de12ccd1687d481389e5fc55136ef729a4f8ababbbc107af354"
+    }
+  ],
+  "actors": {
+    "service": "회사"
+  },
+  "actions": {
+    "store": {
+      "label": "보관"
+    }
+  },
+  "data": {
+    "personal_info": {
+      "label": "개인정보"
+    }
+  },
+  "events": {
+    "withdrawal": "회원 탈퇴"
+  },
+  "rules": [
+    {
+      "id": "R1",
+      "segment": "PP-001",
+      "quote": "회사는 회원 탈퇴 즉시 모든 개인정보를 파기합니다.",
+      "modality": "must_not",
+      "actor": "service",
+      "action": "store",
+      "data": "personal_info",
+      "when": {
+        "after": "withdrawal"
+      }
+    },
+    {
+      "id": "R2",
+      "segment": "PP-002",
+      "quote": "회사는 회원 탈퇴 후 모든 개인정보를 90일간 보관합니다.",
+      "modality": "must",
+      "actor": "service",
+      "action": "store",
+      "data": "personal_info",
+      "data_scope": "every",
+      "when": {
+        "after": "withdrawal",
+        "until": "90 days"
+      }
+    }
+  ]
+}

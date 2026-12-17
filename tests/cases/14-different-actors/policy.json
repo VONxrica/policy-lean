@@ -1,0 +1,46 @@
+{
+  "schema": "policy-lean/v0.1",
+  "documents": [
+    {
+      "id": "PP",
+      "title": "privacy.md",
+      "file": "sources/PP.txt",
+      "sha256": "d6ee2dd6ebf8bf6b59e42aeeeb491dd8b88cc28a461c9aea8a2b4be6f44db08c"
+    }
+  ],
+  "actors": {
+    "service": "We (the service)",
+    "processor": "Our payment processor"
+  },
+  "actions": {
+    "store": {
+      "label": "store"
+    }
+  },
+  "data": {
+    "card_number": {
+      "label": "card number"
+    }
+  },
+  "rules": [
+    {
+      "id": "R1",
+      "segment": "PP-001",
+      "quote": "We do not store your card number.",
+      "modality": "does_not",
+      "actor": "service",
+      "action": "store",
+      "data": "card_number"
+    },
+    {
+      "id": "R2",
+      "segment": "PP-002",
+      "quote": "Our payment processor stores your card number.",
+      "modality": "does",
+      "actor": "processor",
+      "action": "store",
+      "data": "card_number",
+      "data_scope": "every"
+    }
+  ]
+}

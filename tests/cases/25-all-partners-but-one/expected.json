@@ -1,0 +1,9 @@
+{
+  "why": "'All partners' includes Acme.",
+  "status": "CONTRADICTION",
+  "checks": {
+    "demand R1": "CONTRADICTION",
+    "all rules together": "CONTRADICTION"
+  },
+  "scope": "every situation"
+}

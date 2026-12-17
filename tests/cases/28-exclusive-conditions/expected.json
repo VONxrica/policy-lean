@@ -1,0 +1,8 @@
+{
+  "why": "The text itself excludes the situation in which the rules would clash.",
+  "status": "VERIFIED",
+  "checks": {
+    "demand R1": "VERIFIED",
+    "all rules together": "VERIFIED"
+  }
+}

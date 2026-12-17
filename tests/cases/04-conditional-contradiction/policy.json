@@ -1,0 +1,61 @@
+{
+  "schema": "policy-lean/v0.1",
+  "documents": [
+    {
+      "id": "PP",
+      "title": "privacy.md",
+      "file": "sources/PP.txt",
+      "sha256": "01f167d9555781d542703ba0b89ce7a8d06342f980941f13e11d3daff8fd91a4"
+    }
+  ],
+  "actors": {
+    "service": "We (the service)"
+  },
+  "actions": {
+    "use": {
+      "label": "process"
+    }
+  },
+  "data": {
+    "personal_data": {
+      "label": "personal data"
+    }
+  },
+  "purposes": {
+    "marketing": {
+      "label": "marketing"
+    }
+  },
+  "conditions": {
+    "consent": "The user has consented to marketing"
+  },
+  "rules": [
+    {
+      "id": "R1",
+      "segment": "PP-001",
+      "quote": "We must have your consent before we process personal data for marketing.",
+      "modality": "must_not",
+      "actor": "service",
+      "action": "use",
+      "data": "personal_data",
+      "purpose": "marketing",
+      "unless": [
+        "consent"
+      ]
+    },
+    {
+      "id": "R2",
+      "segment": "PP-002",
+      "quote": "We process personal data for marketing even if you have not consented.",
+      "modality": "does",
+      "actor": "service",
+      "action": "use",
+      "data": "personal_data",
+      "data_scope": "every",
+      "purpose": "marketing",
+      "when": {
+        "not": "consent"
+      }
+    }
+  ]
+}

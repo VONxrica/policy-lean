@@ -1,0 +1,7 @@
+{
+  "why": "Without consent the use is banned by default. A fact about age changes nothing about that.",
+  "status": "AMBIGUOUS",
+  "checks": {
+    "demand R1": "AMBIGUOUS"
+  }
+}

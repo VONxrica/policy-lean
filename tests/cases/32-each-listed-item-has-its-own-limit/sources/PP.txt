@@ -1,0 +1,5 @@
+We store your email address and your phone number.
+
+If you sign up by email, we delete your phone number.
+
+After you close your account, we delete your email address.

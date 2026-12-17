@@ -1,0 +1,5 @@
+Every account is on the Free plan or on the Premium plan, never on both.
+
+On the Free plan, we use your email address for advertising.
+
+On the Premium plan, we never use your email address for advertising.

@@ -1,0 +1,8 @@
+{
+  "why": "A business customer may object. Assuming that this never happens must not turn the conflict into VERIFIED.",
+  "status": "AMBIGUOUS",
+  "checks": {
+    "demand R1": "AMBIGUOUS",
+    "all rules together": "AMBIGUOUS"
+  }
+}

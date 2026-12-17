@@ -1,0 +1,3 @@
+When you close your account, we delete your data from our live systems at once.
+
+Backup copies of your data are kept for 30 days after you close your account.

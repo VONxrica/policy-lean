@@ -1,0 +1,3 @@
+We keep logs for one month after you close your account.
+
+We delete logs within 30 days after you close your account.

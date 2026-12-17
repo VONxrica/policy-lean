@@ -1,0 +1,51 @@
+{
+  "schema": "policy-lean/v0.1",
+  "documents": [
+    {
+      "id": "PP",
+      "title": "privacy.md",
+      "file": "sources/PP.txt",
+      "sha256": "d10a226acddc78dcd286a033570fa3c4a04b0d89bf84717433beb531ae3564c1"
+    }
+  ],
+  "actors": {
+    "service": "We (the service)"
+  },
+  "actions": {
+    "store": {
+      "label": "store"
+    }
+  },
+  "data": {
+    "invoices": {
+      "label": "invoices"
+    }
+  },
+  "events": {
+    "closure": "The user closes the account"
+  },
+  "rules": [
+    {
+      "id": "R1",
+      "segment": "PP-001",
+      "quote": "We must keep your invoices.",
+      "modality": "must",
+      "actor": "service",
+      "action": "store",
+      "data": "invoices",
+      "data_scope": "every"
+    },
+    {
+      "id": "R2",
+      "segment": "PP-002",
+      "quote": "We delete your invoices when you close your account.",
+      "modality": "must_not",
+      "actor": "service",
+      "action": "store",
+      "data": "invoices",
+      "when": {
+        "after": "closure"
+      }
+    }
+  ]
+}

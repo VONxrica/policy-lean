@@ -1,0 +1,8 @@
+{
+  "why": "'Any third party' is wider than the ban allows.",
+  "status": "AMBIGUOUS",
+  "checks": {
+    "permission R1": "AMBIGUOUS",
+    "all rules together": "VERIFIED"
+  }
+}

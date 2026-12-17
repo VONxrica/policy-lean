@@ -1,0 +1,9 @@
+{
+  "why": "Any two of the three rules can be kept together. Only all three, with the definition, clash.",
+  "status": "CONTRADICTION",
+  "checks": {
+    "demand R1": "CONTRADICTION",
+    "all rules together": "CONTRADICTION"
+  },
+  "scope": "every situation"
+}

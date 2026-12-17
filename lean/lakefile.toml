@@ -1,0 +1,6 @@
+name = "policylean"
+version = "0.1.0"
+defaultTargets = ["PolicyLean"]
+
+[[lean_lib]]
+name = "PolicyLean"

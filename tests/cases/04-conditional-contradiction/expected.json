@@ -1,0 +1,9 @@
+{
+  "why": "The requirement of consent is a ban in the situation without consent.",
+  "status": "CONTRADICTION",
+  "checks": {
+    "demand R2": "CONTRADICTION",
+    "all rules together": "CONTRADICTION"
+  },
+  "scope": "some situations"
+}
