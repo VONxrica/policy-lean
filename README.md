@@ -1,5 +1,7 @@
 # PolicyLean
 
+**English** · [한국어](README.ko.md)
+
 **AI writes your apps. AI writes your policies. Lean checks the logic.**
 
 *We verify logic, not legality.*
@@ -183,7 +185,7 @@ contradictions. What it adds is a result that others can check. Details, includi
 weaknesses of this evaluation: [`docs/evaluation.md`](docs/evaluation.md).
 
 **Does it run on real documents?** We tried the policies and terms of three live services (112 to 669
-passages, names removed). It runs, in seconds. Whether its findings are right was not judged by
+passages, names removed). It runs, in seconds to about half a minute. Whether its findings are right was not judged by
 anyone independent, and one of the three got a different status on a second reading. See
 [the development record](docs/development.md#6-trial-with-real-documents).
 
